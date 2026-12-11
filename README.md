@@ -1,65 +1,58 @@
-# 🚀 Network Security Tool
+# Network Security Tool
 
-This Python tool integrates **Nmap** and **Wireshark (TShark)** for **network vulnerability scanning** and **traffic analysis**.
+**A command-line wrapper around Nmap and TShark for quick network assessments: service and OS discovery on a target, plus timed packet capture saved as a PCAP.**
 
-## 🔥 Features
-- 🕵️ **Nmap Scanning**: Scans a target IP or domain for open ports and services.
-- 📡 **Traffic Capture**: Captures network traffic on a specified interface for analysis.
-- 🔐 **Security Insights**: Detects vulnerabilities and potential risks in your network.
-- 📊 **Log & Report Generation**: Stores scan results for further investigation.
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Nmap](https://img.shields.io/badge/Nmap-scanning-0E83CD?style=flat-square)
+![Wireshark](https://img.shields.io/badge/TShark-capture-1679A7?style=flat-square&logo=wireshark&logoColor=white)
 
-## 🛠️ Installation
+---
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/rajul97/network-security-tool.git
-   cd network-security-tool
-   ```
+## Features
 
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+| Option | What happens | Output |
+|---|---|---|
+| `--scan <target>` | `nmap -sV -O` (service versions + OS fingerprint) | Printed and saved to `nmap_scan_<target>.txt` |
+| `--capture <iface>` | `tshark -i <iface> -a duration:N` | `traffic_capture_<timestamp>.pcap`, ready for Wireshark |
+| `--duration N` | Capture length in seconds | Default 60 |
 
-## 🚀 How to Run
+Both can run in one command, so you get a scan report and the traffic it generated side by side.
 
-Run the tool with the following command:
+## Requirements
+
+- Python 3.8+ (standard library only)
+- [Nmap](https://nmap.org/download.html) and [Wireshark/TShark](https://www.wireshark.org/download.html) on your `PATH`
+- Root / Administrator rights (OS detection and packet capture need them)
+
+## Usage
+
 ```bash
-python main.py
+git clone https://github.com/rajul97/network-security-tool.git
+cd network-security-tool
+
+sudo python network_security_tool.py --scan 192.168.56.104
+sudo python network_security_tool.py --capture eth0 --duration 30
+sudo python network_security_tool.py --scan 192.168.56.104 --capture eth0 --duration 120
 ```
 
-## 📌 Requirements
-- Python 3.x
-- Nmap
-- Wireshark (TShark)
-- Required Python libraries (installed via `requirements.txt`)
+Find interface names with `tshark -D`.
 
-## 🖥️ Usage Examples
+## Example workflow
 
-### 🔍 Run Nmap Scan
-```bash
-python main.py --scan -t 192.168.1.1
-```
+1. Start a 2-minute capture on the lab interface and scan a Metasploitable VM in the same command.
+2. Open the PCAP in Wireshark and filter `tcp.flags.syn==1 && tcp.flags.ack==0` to see the scan from the network's point of view.
+3. Compare open ports in the Nmap report with what the capture shows.
 
-### 📡 Capture Network Traffic
-```bash
-python main.py --capture -i eth0
-```
+## Roadmap
 
-## ⚡ Tech Stack
+- [ ] Parse Nmap XML (`-oX`) into a summary table of risky services
+- [ ] Optional NSE `vuln` scripts
+- [ ] Input validation for targets and interfaces
 
-- 🐍 Python
-- 🌐 Nmap
-- 📡 Wireshark (TShark)
-- 📜 Scapy
-- 🔍 Socket Programming
+## Ethical use
 
-## 🛡️ Disclaimer
-This tool is intended for educational and ethical penetration testing purposes **only**. Unauthorized scanning without permission is illegal.
+Scan and capture only on systems and networks you own or have written permission to test.
 
-## 🤝 Connect with Me
-[![GitHub](https://img.shields.io/badge/GitHub-rajul97-181717?style=for-the-badge&logo=github)](https://github.com/rajul97)  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Rajul%20Gupta-0077B5?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/rajul-gupta-5b87a0188/)  
-[![Twitter](https://img.shields.io/badge/Twitter-@rajul__-1DA1F2?style=for-the-badge&logo=twitter)](https://twitter.com/_rajul____)  
+---
 
-🚀 **Hack the Planet, Defend the Future!** 🔥
+**[Rajul Gupta](https://github.com/rajul97)** · SOC Analyst · London
